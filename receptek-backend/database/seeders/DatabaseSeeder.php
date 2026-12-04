@@ -15,11 +15,9 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+        $this->call([
+            KategoriaSeeder::class, // 1. Először a kategóriák!
+            ReceptSeeder::class,    // 2. Utána a receptek!
         ]);
     }
 }

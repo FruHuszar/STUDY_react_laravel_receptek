@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 #[Fillable(['nev', 'kat_id', 'kep_eleresi_ut', 'leiras', 'datum'])]
 
@@ -13,4 +14,10 @@ class Recept extends Model
 {
     /** @use HasFactory<\Database\Factories\ReceptFactory> */
     use HasFactory;
+
+    public function kategoria(): BelongsTo
+    {
+        // (Kapcsolódó modell, külső kulcs a receptekben, kulcs a kategoriakban)
+        return $this->belongsTo(Kategoria::class, 'kat_id', 'id');
+    }
 }
